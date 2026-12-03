@@ -1,3 +1,9 @@
+## [2.12.0](https://github.com/franciscosuca/KILab/compare/v2.11.0...v2.12.0) (2026-12-03)
+
+### Features
+
+* **introduce feature-planning v2 (#33):** feat(planning): introduce feature-planning v2 (#33) ([4c557a3](https://github.com/franciscosuca/KILab/commit/4c557a36ac0ffb9235126b5425cb8d23eebd90c2)), closes [#33](https://github.com/franciscosuca/KILab/issues/33)
+
 ## [2.11.0](https://github.com/franciscosuca/KILab/compare/v2.10.0...v2.11.0) (2026-10-28)
 
 ### Features
