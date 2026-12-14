@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit post' if post else 'New post' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Edit post' if post else 'New post' }}</h1>
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+<form class="form" method="post" action="{% if post %}/admin/posts/{{ post.id }}/edit{% else %}/admin/posts{% endif %}">
+  <label>Title
+    <input name="title" value="{{ post.title if post else '' }}" required>
+  </label>
+  <label>Body
+    <textarea name="body" rows="16" required>{{ post.body if post else '' }}</textarea>
+  </label>
+  <button type="submit">Save</button>
+  <a href="/admin">Cancel</a>
+</form>
+{% endblock %}

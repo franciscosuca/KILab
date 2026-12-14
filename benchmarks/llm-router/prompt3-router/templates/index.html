@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Blog{% endblock %}
+{% block content %}
+<h1>Posts</h1>
+{% if posts %}
+<ul class="post-list">
+  {% for post in posts %}
+  <li>
+    <a href="/posts/{{ post.id }}">{{ post.title }}</a>
+    <span class="meta">{{ post.created_at | timestamp }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No posts yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article class="post">
+  <h1>{{ post.title }}</h1>
+  <p class="meta">{{ post.created_at | timestamp }}</p>
+  {{ post.body_html | safe }}
+</article>
+<p><a href="/">All posts</a></p>
+{% endblock %}

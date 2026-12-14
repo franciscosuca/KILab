@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="admin-bar">
+<h1>Admin</h1>
+<form method="post" action="/admin/logout">
+<button type="submit">Log out</button>
+</form>
+</div>
+<p><a href="/admin/new">New post</a></p>
+{% if posts %}
+<ul class="admin-list">
+{% for post in posts %}
+<li>
+<span><a href="/post/{{ post.id }}">{{ post.title }}</a></span>
+<a href="/admin/edit/{{ post.id }}">Edit</a>
+<form method="post" action="/admin/posts/{{ post.id }}/delete">
+<button class="danger" type="submit">Delete</button>
+</form>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No posts yet.</p>
+{% endif %}
+{% endblock %}

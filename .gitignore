@@ -2,11 +2,13 @@
 node_modules
 *.log
 .DS_Store
-benchmarks/model-evals/__pycache__/
-benchmarks/model-evals/*.pyc
-benchmarks/model-evals/*.pyo
-benchmarks/model-evals/*.pyd
-benchmarks/model-evals/.env
+benchmarks/inspect-ai/model-evals/__pycache__/
+benchmarks/inspect-ai/model-evals/*.pyc
+benchmarks/inspect-ai/model-evals/*.pyo
+benchmarks/inspect-ai/model-evals/*.pyd
+benchmarks/inspect-ai/model-evals/.env
+benchmarks/inspect-ai/results/__pycache__/
+benchmarks/llm-router/prompt2-local/*.db*
 
 # Blind LLM Arena local configuration and generated files
 /experiments/blind-llm-arena/.env

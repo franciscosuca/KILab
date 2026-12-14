@@ -12,7 +12,7 @@ Requirements:
 - GitHub Copilot CLI installed and authenticated if you want Copilot models
 
 ```bash
-cd benchmarks/blind-llm-arena
+cd experiments/blind-llm-arena
 npm install
 npm start
 ```

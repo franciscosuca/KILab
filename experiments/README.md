@@ -44,4 +44,5 @@ To run the app instead, see the [`blind-llm-arena` README](blind-llm-arena/READM
 
 ## Related
 
-- [`inspect-benchmark`](../benchmarks/inspect-benchmark/README.md): standard benchmarks such as HumanEval, run with Inspect AI.
+- [`inspect-ai`](../benchmarks/inspect-ai/README.md): standard model evaluations such as HumanEval, run with Inspect AI.
+- [`llm-router`](../benchmarks/llm-router/README.md): prompt scenarios for testing routing and fallback tools such as LiteLLM and OmniRoute.
