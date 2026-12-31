@@ -1,3 +1,9 @@
+## [2.13.0](https://github.com/franciscosuca/KILab/compare/v2.12.0...v2.13.0) (2026-12-31)
+
+### Features
+
+* **add local Pi router project (#41):** feat(model-router): add local Pi router project (#41) ([0af4d30](https://github.com/franciscosuca/KILab/commit/0af4d30a28637225249f259d323a20f9a5be2671)), closes [#41](https://github.com/franciscosuca/KILab/issues/41)
+
 ## [2.12.0](https://github.com/franciscosuca/KILab/compare/v2.11.0...v2.12.0) (2026-12-03)
 
 ### Features
