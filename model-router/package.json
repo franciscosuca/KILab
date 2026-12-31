@@ -1,0 +1,60 @@
+{
+  "name": "@yeliu84/pi-model-router",
+  "version": "0.6.1",
+  "type": "module",
+  "files": [
+    "CHANGELOG.md",
+    "extensions",
+    "!extensions/*.test.ts",
+    "LICENSE",
+    "model-router.example.json",
+    "model-router.schema.json",
+    "README.md"
+  ],
+  "description": "Smart per-turn model router for Pi that optimizes your AI budget and usage limits by dynamically switching LLM tiers based on task complexity, budget, and phase awareness.",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "model-router",
+    "llm",
+    "coding-agent",
+    "extension"
+  ],
+  "license": "MIT",
+  "author": "Ye Liu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeliu84/pi-model-router.git"
+  },
+  "homepage": "https://github.com/yeliu84/pi-model-router#readme",
+  "bugs": {
+    "url": "https://github.com/yeliu84/pi-model-router/issues"
+  },
+  "exports": {
+    ".": "./extensions/index.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ]
+  },
+  "scripts": {
+    "tsc": "tsc --noEmit",
+    "build": "tsc",
+    "prepublishOnly": "npm run tsc",
+    "test": "vitest run",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.84.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
