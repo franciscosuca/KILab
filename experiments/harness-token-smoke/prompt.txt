@@ -1,0 +1,1 @@
+Create a file named `hello.py` in the current directory. It must contain only code that prints exactly `Hello, world!` followed by a newline. Run it with Python 3 and confirm the output matches exactly. Do not create or change any other files. Reply with one short sentence.

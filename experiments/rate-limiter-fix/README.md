@@ -19,7 +19,7 @@ You don't build anything here. The starter files and the prompt are already prep
 1. Give each model its own copy of the starter files, so runs can't affect each other:
 
    ```bash
-   cd benchmarks/generation-experiments/rate-limiter-fix
+   cd experiments/rate-limiter-fix
    mkdir -p results/<MODEL_NAME>
    cp rate-limiter.js rate-limiter.test.js results/<MODEL_NAME>/
    ```

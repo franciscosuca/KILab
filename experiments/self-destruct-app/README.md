@@ -15,7 +15,7 @@ The models build a single-file HTML/Tailwind "Self-Destruct" button demo: a conf
 1. Open one terminal or chat session per model, each with this folder as the working directory:
 
    ```bash
-   cd benchmarks/generation-experiments/self-destruct-app/results
+   cd experiments/self-destruct-app/results
    ```
 
 2. In each session, select a different model. In Pi, for example:

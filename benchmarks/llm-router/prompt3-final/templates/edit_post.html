@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Edit post{% endblock %}
+{% block content %}
+<h1>Edit post</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/admin/posts/{{ post.id }}/edit">
+<div class="form-row">
+<label for="title">Title</label>
+<input id="title" name="title" required value="{{ post.title }}">
+</div>
+<div class="form-row">
+<label for="body">Body</label>
+<textarea id="body" name="body" required>{{ post.body }}</textarea>
+</div>
+<button type="submit">Save changes</button>
+</form>
+<p><a href="/admin">Back to admin</a></p>
+{% endblock %}

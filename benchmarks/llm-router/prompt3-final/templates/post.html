@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article>
+<h1>{{ post.title }}</h1>
+<p class="meta">{{ post.created_at }}</p>
+{% for paragraph in post.body|paragraphs %}
+<p>{{ paragraph }}</p>
+{% endfor %}
+</article>
+<a class="back" href="/">Back to posts</a>
+{% endblock %}
