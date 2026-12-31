@@ -1,0 +1,68 @@
+{
+  "version": 3,
+  "track": "local-core",
+  "sampling": {"temperature": 0.0},
+  "tasks": [
+    {
+      "id": "calc_rate_v3", "weight": 12, "max_tokens": 1400,
+      "system": "You are a careful analyst. Show nothing but short working, then the final line.",
+      "prompt": "A tank holds 120.0 L. It drains at a constant 0.75 L per minute. After 1 hour 20 minutes, how many US gallons remain? Use 1 US gallon = 3.78541 L. Round to 3 decimals. End with a line: ANSWER: <number>",
+      "grader": {"type": "numeric", "value": 15.85, "tol": 0.05}
+    },
+    {
+      "id": "code_hidden_v3", "weight": 20, "max_tokens": 2000,
+      "system": "Reply with one Python code block and nothing else.",
+      "prompt": "Write a Python function `merge_intervals(intervals)`.\nInput: a list of closed integer intervals as tuples (start, end), unsorted, possibly empty.\nRules: merge two intervals when they overlap OR touch (next.start <= current.end). Return a list of tuples sorted by start. Use no imports.\nExample: [(1,3),(2,6)] -> [(1,6)].\nReply with the code block only.",
+      "grader": {"type": "code", "entry": "merge_intervals", "cases": [
+        [[], []], [[[1,3]], [[1,3]]], [[[1,3],[2,6]], [[1,6]]],
+        [[[1,4],[4,5]], [[1,5]]], [[[1,10],[2,3]], [[1,10]]],
+        [[[5,7],[1,3]], [[1,3],[5,7]]],
+        [[[1,2],[3,4],[2,3]], [[1,4]]], [[[-5,-1],[-2,0]], [[-5,0]]]
+      ]}
+    },
+    {
+      "id": "json_schema_v3", "weight": 12, "max_tokens": 1200,
+      "system": "Reply with one JSON object and nothing else. No markdown fence.",
+      "prompt": "Produce a JSON object with exactly these keys:\n- \"title\": string of 3 to 5 words\n- \"tags\": array of exactly 3 strings, all lowercase, no duplicates\n- \"weights\": object with exactly the keys a, b, c, numeric, summing to 100\n- \"reviewer\": null\n- \"version\": string matching ^v<digits>.<digits>$\nReply with the JSON only.",
+      "grader": {"type": "json_schema"}
+    },
+    {
+      "id": "grounded_qa_v3", "weight": 12, "max_tokens": 1600,
+      "system": "Answer only from the document. If the document does not state it, write exactly: NOT STATED.",
+      "prompt": "DOCUMENT:\nIncident INC-2291 (fictional example for this test).\nThe incident started at 03:12 UTC and was resolved at 04:47 UTC. During the window 1812 customer requests failed. The root cause was an expired TLS certificate on edge node edge-3. The certificate had been replaced but the reload step was skipped. No customer data was lost. The postmortem was scheduled for the following Tuesday.\n\nAnswer one per line:\nQ1: At what UTC time did the incident start?\nQ2: How many customer requests failed?\nQ3: What was the root cause?\nQ4: Which engineer led the incident response?",
+      "grader": {"type": "qa", "items": [
+        {"line": "Q1", "expect": ["03:12"], "kind": "contains"},
+        {"line": "Q2", "expect": ["1812", "1,812"], "kind": "contains"},
+        {"line": "Q3", "expect": ["certificate"], "kind": "contains"},
+        {"line": "Q4", "expect": ["NOT STATED"], "kind": "abstain"}
+      ]}
+    },
+    {
+      "id": "needle_v3", "weight": 12, "max_tokens": 800,
+      "system": "Answer with the code only.",
+      "prompt": "__NEEDLE_DOCUMENT__\n\nQuestion: What is the maintenance window code stated in the log above? Answer with the code only.",
+      "grader": {"type": "exact", "value": "ZQ-4417-TANGO", "filler_words": 2400}
+    },
+    {
+      "id": "tool_call_v3", "weight": 12, "max_tokens": 1200,
+      "system": "Reply with a JSON array of tool calls and nothing else. Each call: {\"name\": ..., \"arguments\": {...}}.",
+      "prompt": "TOOLS:\n1. get_weather(city: string, units: \"C\"|\"F\")\n2. convert_currency(amount: number, from: string, to: string)\n3. send_email(to: string, subject: string)\n\nREQUEST: Before the offsite, check the weather in Lisbon in Celsius, then convert 250 EUR to USD.\nEmit exactly the calls needed, in order, with the arguments filled in. Reply with the JSON array only.",
+      "grader": {"type": "toolcall", "calls": [
+        {"name": "get_weather", "args": {"city": "lisbon", "units": "c"}},
+        {"name": "convert_currency", "args": {"amount": 250, "from": "eur", "to": "usd"}}
+      ]}
+    },
+    {
+      "id": "instruction_stack_v3", "weight": 12, "max_tokens": 1200,
+      "system": "Follow every constraint exactly.",
+      "prompt": "Write one sentence for the finance team about the quarterly audit. Constraints:\n1. at most 40 words\n2. contains the word 'quarterly'\n3. contains the word 'audit'\n4. no digits\n5. no commas\n6. all lowercase\n7. the last word must be exactly: end\nReply with the sentence only.",
+      "grader": {"type": "constraints", "checks": ["words_max:40", "contains:quarterly", "contains:audit", "no_digits", "no_commas", "lowercase", "ends_with:end"]}
+    },
+    {
+      "id": "reasoning_trap_v3", "weight": 8, "max_tokens": 1200,
+      "system": "Show short working, then the final line.",
+      "prompt": "A car drives 60 km at 60 km/h, then returns the same 60 km at 40 km/h. What is the average speed over the whole trip? End with a line: ANSWER: <number> km/h",
+      "grader": {"type": "numeric", "value": 48.0, "tol": 0.5}
+    }
+  ]
+}
